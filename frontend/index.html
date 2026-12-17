@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechStore — Чат-бот поддержки</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="chat-header">
+      <div class="header-info">
+        <span class="status-dot"></span>
+        <div>
+          <h1>Поддержка TechStore</h1>
+          <p class="subtitle">Виртуальный помощник онлайн</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="clearChatBtn" type="button" class="btn btn-secondary">Очистить чат</button>
+        <button id="logoutBtn" type="button" class="btn btn-danger hidden">Выйти</button>
+      </div>
+    </header>
+
+    <section id="authSection" class="auth-panel">
+      <h2>Вход в чат поддержки</h2>
+      <p class="auth-hint">Войдите или зарегистрируйтесь для сохранения истории</p>
+      <form id="authForm" class="auth-form" novalidate>
+        <input type="text" id="usernameInput" placeholder="Логин (от 3 символов)" required minlength="3" />
+        <input type="password" id="passwordInput" placeholder="Пароль (от 4 символов)" required minlength="4" />
+        <div class="auth-buttons">
+          <button type="submit" data-mode="login" class="btn btn-primary">Войти</button>
+          <button type="submit" data-mode="register" class="btn btn-secondary">Регистрация</button>
+        </div>
+      </form>
+      <p id="authError" class="error-text" role="alert"></p>
+    </section>
+
+    <section id="chatSection" class="chat-wrapper hidden">
+      <div id="chatWindow" class="chat-window" aria-live="polite"></div>
+
+      <div id="typingIndicator" class="typing-indicator hidden">
+        <span>Бот печатает</span>
+        <span class="dots"><i>.</i><i>.</i><i>.</i></span>
+      </div>
+
+      <p id="chatError" class="error-text" role="alert"></p>
+
+      <form id="messageForm" class="chat-form" novalidate>
+        <input
+          type="text"
+          id="messageInput"
+          class="chat-input"
+          placeholder="Спросите про заказ, возврат или оператора..."
+          autocomplete="off"
+          maxlength="1000"
+        />
+        <button type="submit" id="sendBtn" class="btn btn-primary">Отправить</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
